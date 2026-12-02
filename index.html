@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Alfonso Penunuri, senior backend software engineer specializing in C# and .NET. Explore selected work and portfolio projects.">
+<title>Alfonso Penunuri | Backend Software Engineer</title>
+<style>
+:root{color-scheme:dark;--bg:#10111a;--panel:#191b28;--line:#34364a;--ink:#f5f2ff;--muted:#b9b7cb;--mint:#a6f5d6;--violet:#cbc0ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.25em}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:5px}
+.wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+header{border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:20px}
+.navlinks,.actions,.tags{display:flex;flex-wrap:wrap;gap:12px}
+.navlinks a,.brand{text-decoration:none}
+.navlinks a{padding:4px 8px;color:var(--muted)}
+.navlinks a:hover{color:var(--mint)}
+.brand{font-weight:750;letter-spacing:-.03em}
+.brand span{color:var(--mint)}
+.hero{overflow:hidden;background:radial-gradient(ellipse at 83% 25%,#302655 0,transparent 48%),var(--bg)}
+.hero-grid{min-height:530px;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:28px;padding-block:70px}
+.eyebrow,.tags span,.metric,.period{font-family:ui-monospace,Consolas,monospace}
+.eyebrow{color:var(--mint);font-size:.875rem;letter-spacing:.1em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(3rem,7.4vw,6.7rem);line-height:.94;letter-spacing:-.085em;margin:20px 0 24px}
+h1 span{display:block;color:var(--violet)}
+.lead{color:var(--muted);max-width:54ch;font-size:1.1rem}
+.actions{margin-top:26px}
+.button{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:9px;padding:10px 17px;text-decoration:none;font-weight:680;transition:background .2s,color .2s}
+.button:hover{background:var(--line)}
+.primary{background:var(--mint);color:#102019;border-color:var(--mint)}
+.primary:hover{background:#d0ffed}
+.hero-art{position:relative;isolation:isolate;aspect-ratio:1;max-width:410px;width:100%;margin:auto;display:grid;place-items:center;background-image:radial-gradient(#b9a8ff3b 1px,transparent 1px);background-size:17px 17px;mask-image:radial-gradient(ellipse,#000 56%,transparent 78%)}
+.orbit{position:absolute;width:70%;height:51%;border-radius:50%;border:1px solid #c9baff95;transform:rotate(var(--angle));box-shadow:0 0 28px #a184ff45,inset 0 0 16px #a184ff24}
+.orbit::after{content:"";position:absolute;inset:0;border-radius:inherit;background:conic-gradient(from 90deg,transparent 72%,#a6f5d64d,transparent);animation:rotate 14s linear infinite}
+.core{z-index:1;display:grid;place-items:center;width:31%;aspect-ratio:1;border-radius:28%;background:linear-gradient(145deg,#5a448a,#212135);border:1px solid #cbb5ff;box-shadow:0 0 44px #956cf280;font:bold clamp(1.6rem,4vw,3.2rem) ui-monospace,monospace;letter-spacing:-.09em}
+@keyframes rotate{to{transform:rotate(360deg)}}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}}
+.hero-copy,.hero-art{animation:enter .65s ease-out both}
+.hero-art{animation-delay:.12s}
+.stack{border-block:1px solid var(--line);background:#151621}
+.stack .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:12px 25px;padding-block:17px;color:var(--muted);font:.875rem/1.4 ui-monospace,monospace}
+.stack strong{color:var(--violet)}
+section{padding-block:64px;scroll-margin-top:18px}
+section + section{border-top:1px solid var(--line)}
+h2{font-size:clamp(2.15rem,5vw,3.65rem);letter-spacing:-.065em;line-height:1.05;margin-bottom:14px}
+.intro{color:var(--muted);max-width:68ch;margin-bottom:25px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:var(--panel);padding:24px;transition:transform .22s,border-color .22s}
+.card:hover{transform:translateY(-3px);border-color:#9785c8}
+.metric{display:block;color:var(--mint);font-size:clamp(1.45rem,3.2vw,2.2rem);letter-spacing:-.06em;font-weight:700}
+.card h3{font-size:1.14rem;margin:5px 0 8px}
+.card p,.row p,.empty p{color:var(--muted)}
+.tags{list-style:none;margin:16px 0 0;padding:0;gap:6px}
+.tags span{display:inline-block;padding:3px 8px;border-radius:6px;background:#28243a;color:#dfd5ff;font-size:.8rem}
+.empty{border:1px dashed #676281;border-radius:15px;padding:20px 24px;background:#161723}
+.empty h3{margin-bottom:3px}
+.row{display:grid;grid-template-columns:minmax(175px,1fr) 2.7fr;gap:12px 26px;padding:19px 0;border-bottom:1px solid var(--line)}
+.row h3{font-size:1.07rem}
+.period{color:var(--violet);font-size:.875rem}
+footer{border-top:1px solid var(--line);background:#171824;padding-block:48px}
+footer p{color:var(--muted)}
+.skip{position:absolute;left:12px;top:12px;transform:translateY(-160%);z-index:2;background:var(--bg);padding:8px}
+.skip:focus{transform:none}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-grid{min-height:0}}
+@media(max-width:610px){.wrap{width:calc(100% - 32px)}.hero-grid{grid-template-columns:1fr;padding-block:48px 22px;gap:0}.hero-art{max-width:260px}.grid,.row{grid-template-columns:1fr}section{padding-block:45px}.navlinks{gap:3px}.navlinks a{padding-inline:3px;font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="top"><nav class="wrap" aria-label="Main navigation">
+<a href="#top" class="brand">Alfonso<span>.</span></a>
+<div class="navlinks"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
+</nav></header>
+<main id="main">
+<div class="hero"><div class="hero-grid wrap">
+<div class="hero-copy">
+<p class="eyebrow">Senior Software Engineer · Backend</p>
+<h1>Alfonso <span>Penunuri</span></h1>
+<p class="lead">I build C# and .NET services and modernize legacy systems. Over 17 years in software development, I’ve worked with U.S. teams across SaaS, commerce, and financial services.</p>
+<div class="actions"><a class="button primary" href="#work">Explore my work</a><a class="button" href="#contact">Get in touch</a></div>
+</div>
+<div class="hero-art" aria-hidden="true"><div class="orbit" style="--angle:30deg"></div><div class="orbit" style="--angle:90deg"></div><div class="orbit" style="--angle:150deg"></div><div class="core">.NET</div></div>
+</div></div>
+<div class="stack"><div class="wrap"><strong>Core stack</strong><span>C# / ASP.NET Core</span><span>REST APIs</span><span>PostgreSQL</span><span>Azure</span><span>Event-driven systems</span></div></div>
+<section id="work" class="wrap">
+<h2>Selected work</h2>
+<p class="intro">Six initiatives I contributed to at RepeatMD. The figures reflect platform, program, or cohort outcomes.</p>
+<div class="grid">
+<article class="card"><span class="metric">$5.68M</span><h3>Gift card checkout</h3><p>Built purchase and transfer workflows, public checkout, and server-side RepeatCash validation. Gift card sales totaled US$5.68M across 14,000+ paid orders.</p><ul class="tags"><li><span>C# / .NET</span></li><li><span>BDD</span></li></ul></article>
+<article class="card"><span class="metric">33 of 50</span><h3>Practice onboarding</h3><p>Implemented event-driven verification, account provisioning, and CRM sync. 33 of 50 eligible practices completed onboarding in the March–July 2026 cohort.</p><ul class="tags"><li><span>Persona</span></li><li><span>Stripe Connect</span></li><li><span>Salesforce</span></li></ul></article>
+<article class="card"><span class="metric">$2.66M</span><h3>Adonis AI catalog advisor</h3><p>Took the advisor from proof of concept to production with streaming responses and purchase tracking. The platform attributed US$2.66M in sales across 5,000+ orders to its recommendations.</p><ul class="tags"><li><span>Streaming</span></li><li><span>Purchase tracking</span></li></ul></article>
+<article class="card"><span class="metric">95.7%</span><h3>Intercom Fin integrations</h3><p>Refactored the MCP server into domain-specific components with audit logging and 85 automated tests. Production logs recorded a 95.7% success rate across 374 tool calls.</p><ul class="tags"><li><span>MCP</span></li><li><span>Automated testing</span></li></ul></article>
+<article class="card"><span class="metric">1,000+</span><h3>Seasonal promotions</h3><p>Built promotion templates that generated four campaign assets per opt-in. More than 1,000 practices opted into at least one campaign.</p><ul class="tags"><li><span>Campaign templates</span></li></ul></article>
+<article class="card"><span class="metric">7,800+</span><h3>Referral rewards</h3><p>Implemented rewards earning and redemption with duplicate-credit checks. The program issued 7,800+ rewards, and users referred via share links placed 7,032 orders.</p><ul class="tags"><li><span>RepeatCash</span></li><li><span>Duplicate-credit checks</span></li></ul></article>
+</div>
+</section>
+<section id="projects" class="wrap">
+<h2>Portfolio projects</h2>
+<!-- To add projects, replace the empty-state block with the grid below.
+     Duplicate the article for each project. Remove links that you do not need.
+<div class="grid">
+  <article class="card">
+    <h3>Project name</h3>
+    <p>Describe the problem, your implementation, and one technical decision.</p>
+    <ul class="tags"><li><span>ASP.NET Core</span></li><li><span>PostgreSQL</span></li></ul>
+    <div class="actions">
+      <a class="button" href="REPOSITORY_URL">Source code</a>
+      <a class="button" href="DEMO_URL">Live demo</a>
+    </div>
+  </article>
+</div>
+-->
+<div class="empty"><h3>Coming soon</h3><p>This section will feature independent projects with source code, demos, and notes on the engineering decisions behind them.</p></div>
+</section>
+<section id="experience" class="wrap">
+<h2>Experience</h2>
+<article class="row"><div><h3>RepeatMD</h3><span class="period">2025–2026</span></div><p>Senior Software Engineer · Commerce and rewards workflows, onboarding integrations, and AI features.</p></article>
+<article class="row"><div><h3>Boom &amp; Bucket</h3><span class="period">2023–2025</span></div><p>Senior Software Engineer · Built .NET APIs and asynchronous workflows for a marketplace for used heavy equipment.</p></article>
+<article class="row"><div><h3>3Pillar Global</h3><span class="period">2016–2023</span></div><p>Senior Software Engineer · Led four developers migrating BECU’s legacy banking applications to .NET 6 REST APIs.</p></article>
+<article class="row"><div><h3>Oracle</h3><span class="period">2015–2016</span></div><p>Senior Software Engineer · Developed C# features for MySQL for Visual Studio.</p></article>
+<article class="row"><div><h3>Nasoft USA</h3><span class="period">2009–2015</span></div><p>Software Engineer / Lead Software Engineer · Built ASP.NET and Azure applications for U.S. real estate and property valuation clients.</p></article>
+</section>
+</main>
+<footer id="contact"><div class="wrap">
+<h2>Get in touch</h2>
+<p>Authorized to work in the U.S. without employer sponsorship.</p>
+<div class="actions"><a class="button primary" href="mailto:penunuri78@gmail.com">Email me</a><a class="button" href="https://www.linkedin.com/in/penunuri78/">LinkedIn</a></div>
+</div></footer>
+</body>
+</html>
