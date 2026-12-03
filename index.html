@@ -26,7 +26,7 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:14px;paddi
 .eyebrow,.tags span,.metric,.period{font-family:ui-monospace,Consolas,monospace}
 .eyebrow{color:var(--mint);font-size:.875rem;letter-spacing:.1em;text-transform:uppercase}
 h1,h2,h3,p{margin:0}
-h1{font-size:clamp(3rem,7.4vw,6.7rem);line-height:.94;letter-spacing:-.085em;margin:20px 0 24px}
+h1{font-size:clamp(3rem,7.4vw,6.7rem);line-height:.94;letter-spacing:-.045em;margin:20px 0 24px}
 h1 span{display:block;color:var(--violet)}
 .lead{color:var(--muted);max-width:54ch;font-size:1.1rem}
 .ai-tools{margin-top:20px}.ai-tools .tags{margin-top:7px}.actions{margin-top:26px}
@@ -69,6 +69,17 @@ footer p{color:var(--muted)}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-grid{min-height:0}}
 @media(max-width:610px){.wrap{width:calc(100% - 32px)}.hero-grid{grid-template-columns:1fr;padding-block:48px 22px;gap:0}.hero-art{max-width:260px}.grid,.row{grid-template-columns:1fr}section{padding-block:45px}.navlinks{gap:3px}.navlinks a{padding-inline:3px;font-size:.9rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.card:hover{transform:none}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.case-study summary{cursor:pointer;color:var(--mint);font-weight:680;margin-top:16px}
+.case-study summary:hover{text-decoration:underline;text-underline-offset:.25em}
+.card:has(.case-study[open]){grid-column:1/-1}
+.case-body{border-top:1px solid var(--line);margin-top:18px;padding-top:18px;display:grid;gap:18px}
+.case-body h4{margin:0 0 5px;font-size:1rem}
+.case-flow{margin:0}
+.case-flow figcaption{font-size:.9rem;color:var(--muted);margin-bottom:10px}
+.case-flow ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;list-style:none;padding:0;margin:0}
+.case-flow li{border:1px solid var(--line);border-top:2px solid var(--violet);border-radius:9px;padding:12px;background:var(--bg);overflow-wrap:anywhere}
+.case-flow strong{display:block;color:var(--violet)}
 </style>
 </head>
 <body>
@@ -94,14 +105,122 @@ footer p{color:var(--muted)}
 <div class="stack"><div class="wrap"><strong>Core stack</strong><span>C# / ASP.NET Core</span><span>REST APIs</span><span>PostgreSQL</span><span>Azure</span><span>Event-driven systems</span></div></div>
 <section id="work" class="wrap">
 <h2>Selected work</h2>
-<p class="intro">Six initiatives I contributed to at RepeatMD. The figures reflect platform, program, or cohort outcomes.</p>
+<p class="intro">Six initiatives I contributed to at RepeatMD. Open a case study to see my contribution, an engineering decision, and the measured outcome.</p>
 <div class="grid">
-<article class="card"><span class="metric">$5.68M</span><h3>Gift card checkout</h3><p>Built purchase and transfer workflows, public checkout, and server-side RepeatCash validation. Gift card sales totaled US$5.68M across 14,000+ paid orders.</p><ul class="tags"><li><span>C# / .NET</span></li><li><span>BDD</span></li></ul></article>
-<article class="card"><span class="metric">33 of 50</span><h3>Practice onboarding</h3><p>Implemented event-driven verification, account provisioning, and CRM sync. 33 of 50 eligible practices completed onboarding in the March–July 2026 cohort.</p><ul class="tags"><li><span>Persona</span></li><li><span>Stripe Connect</span></li><li><span>Salesforce</span></li></ul></article>
-<article class="card"><span class="metric">$2.66M</span><h3>Adonis AI catalog advisor</h3><p>Took the advisor from proof of concept to production with streaming responses and purchase tracking. The platform attributed US$2.66M in sales across 5,000+ orders to its recommendations.</p><ul class="tags"><li><span>Streaming</span></li><li><span>Purchase tracking</span></li></ul></article>
-<article class="card"><span class="metric">95.7%</span><h3>Intercom Fin integrations</h3><p>Refactored the MCP server into domain-specific components with audit logging and 85 automated tests. Production logs recorded a 95.7% success rate across 374 tool calls.</p><ul class="tags"><li><span>MCP</span></li><li><span>Automated testing</span></li></ul></article>
-<article class="card"><span class="metric">1,000+</span><h3>Seasonal promotions</h3><p>Built promotion templates that generated four campaign assets per opt-in. More than 1,000 practices opted into at least one campaign.</p><ul class="tags"><li><span>Campaign templates</span></li></ul></article>
-<article class="card"><span class="metric">7,800+</span><h3>Referral rewards</h3><p>Implemented rewards earning and redemption with duplicate-credit checks. The program issued 7,800+ rewards, and users referred via share links placed 7,032 orders.</p><ul class="tags"><li><span>RepeatCash</span></li><li><span>Duplicate-credit checks</span></li></ul></article>
+<article class="card"><span class="metric">$5.68M</span><h3>Gift card checkout</h3><p>Built purchase and transfer workflows, public checkout, and server-side RepeatCash validation. Gift card sales totaled US$5.68M across 14,000+ paid orders.</p><ul class="tags"><li><span>C# / .NET</span></li><li><span>BDD</span></li></ul>
+<details class="case-study">
+  <summary>Read the case study<span class="sr-only"> for Gift card checkout</span></summary>
+  <div class="case-body">
+    <div><h4>The problem</h4><p>Practices needed to sell stored-value gift cards online and let buyers transfer them to recipients.</p></div>
+    <div><h4>My contribution</h4><p>I built public checkout and gift-card purchase and transfer workflows in C# and .NET.</p></div>
+    <div><h4>Engineering decision</h4><p>I moved RepeatCash eligibility checks into the backend so the commerce rules were enforced consistently across checkout paths. I added behavior-driven tests for the rule.</p></div>
+    <figure class="case-flow">
+      <figcaption>Checkout and transfer</figcaption>
+      <ul>
+        <li><strong>Public checkout</strong>Buy a gift card online</li>
+        <li><strong>Backend validation</strong>Apply RepeatCash eligibility rules</li>
+        <li><strong>Gift card transfer</strong>Share the purchased card</li>
+      </ul>
+    </figure>
+    <div><h4>Measured outcome</h4><p>RepeatMD recorded US$5.68M in paid gift-card sales across 14,366 orders.</p></div>
+  </div>
+</details>
+</article>
+<article class="card"><span class="metric">33 of 50</span><h3>Practice onboarding</h3><p>Implemented event-driven verification, account provisioning, and CRM sync. 33 of 50 eligible practices completed onboarding in the March–July 2026 cohort.</p><ul class="tags"><li><span>Persona</span></li><li><span>Stripe Connect</span></li><li><span>Salesforce</span></li></ul>
+<details class="case-study">
+  <summary>Read the case study<span class="sr-only"> for Practice onboarding</span></summary>
+  <div class="case-body">
+    <div><h4>The problem</h4><p>Practices needed an in-app path to complete business verification and set up payments.</p></div>
+    <div><h4>My contribution</h4><p>I implemented the event-driven workflow that connected Persona verification, Stripe Connect account provisioning, and Salesforce synchronization.</p></div>
+    <div><h4>Engineering decision</h4><p>I updated the provisioning workflow to handle Salesforce account information arriving after the practice was provisioned in RepeatMD.</p></div>
+    <figure class="case-flow">
+      <figcaption>Onboarding integrations</figcaption>
+      <ul>
+        <li><strong>Persona</strong>Business verification</li>
+        <li><strong>Stripe Connect</strong>Payment account provisioning</li>
+        <li><strong>Salesforce</strong>CRM synchronization</li>
+      </ul>
+    </figure>
+    <div><h4>Measured outcome</h4><p>From March through July 2026, 33 of 50 eligible practices completed onboarding.</p></div>
+  </div>
+</details>
+</article>
+<article class="card"><span class="metric">$2.66M</span><h3>Adonis AI catalog advisor</h3><p>Took the advisor from proof of concept to production with streaming responses and purchase tracking. The platform attributed US$2.66M in sales across 5,000+ orders to its recommendations.</p><ul class="tags"><li><span>Streaming</span></li><li><span>Purchase tracking</span></li></ul>
+<details class="case-study">
+  <summary>Read the case study<span class="sr-only"> for Adonis AI catalog advisor</span></summary>
+  <div class="case-body">
+    <div><h4>The problem</h4><p>Patients browsing a practice's catalog needed help finding relevant treatments and packages.</p></div>
+    <div><h4>My contribution</h4><p>I built the advisor from proof of concept through production, including catalog-aware recommendations, response streaming, and purchase tracking.</p></div>
+    <div><h4>Engineering decision</h4><p>I switched to server-sent events so patients could read the response as it arrived. I also instrumented the path from recommendation to purchase.</p></div>
+    <figure class="case-flow">
+      <figcaption>From catalog to purchase</figcaption>
+      <ul>
+        <li><strong>Practice catalog</strong>Ground recommendations in available offerings</li>
+        <li><strong>AI advisor</strong>Stream recommendations in the patient app</li>
+        <li><strong>Purchase tracking</strong>Connect recommended items to attributed orders</li>
+      </ul>
+    </figure>
+    <div><h4>Measured outcome</h4><p>RepeatMD attributed US$2.66M across 5,034 orders to Adonis recommendations.</p></div>
+  </div>
+</details>
+</article>
+<article class="card"><span class="metric">95.7%</span><h3>Intercom Fin integrations</h3><p>Refactored the MCP server into domain-specific components with audit logging and 85 automated tests. Production logs recorded a 95.7% success rate across 374 tool calls.</p><ul class="tags"><li><span>MCP</span></li><li><span>Automated testing</span></li></ul>
+<details class="case-study">
+  <summary>Read the case study<span class="sr-only"> for Intercom Fin integrations</span></summary>
+  <div class="case-body">
+    <div><h4>The problem</h4><p>As the support assistant gained capabilities, its tool integrations needed a structure that could grow across business domains.</p></div>
+    <div><h4>My contribution</h4><p>I refactored the MCP server into domain-specific components, added audit logging, and wrote 85 automated tests.</p></div>
+    <div><h4>Engineering decision</h4><p>I organized tools by domain and put audit logging in shared middleware so tool invocations could be recorded consistently.</p></div>
+    <figure class="case-flow">
+      <figcaption>MCP tool invocation</figcaption>
+      <ul>
+        <li><strong>Intercom Fin</strong>Requests a tool call</li>
+        <li><strong>MCP middleware</strong>Applies shared handling and audit logging</li>
+        <li><strong>Domain tool</strong>Executes the requested operation</li>
+      </ul>
+    </figure>
+    <div><h4>Measured outcome</h4><p>Production audit logs recorded 358 successful calls out of 374 observed calls (95.7%).</p></div>
+  </div>
+</details>
+</article>
+<article class="card"><span class="metric">1,000+</span><h3>Seasonal promotions</h3><p>Built promotion templates that generated four campaign assets per opt-in. More than 1,000 practices opted into at least one campaign.</p><ul class="tags"><li><span>Campaign templates</span></li></ul>
+<details class="case-study">
+  <summary>Read the case study<span class="sr-only"> for Seasonal promotions</span></summary>
+  <div class="case-body">
+    <div><h4>The problem</h4><p>Practices had to assemble multiple marketing assets for each seasonal campaign.</p></div>
+    <div><h4>My contribution</h4><p>I built templates that generated a sitewide promotion, shop category, SMS campaign, and special offer from a practice opt-in.</p></div>
+    <div><h4>Engineering decision</h4><p>I implemented template updates that could propagate shared image and description changes to special offers already generated for practices.</p></div>
+    <figure class="case-flow">
+      <figcaption>From template to campaign</figcaption>
+      <ul>
+        <li><strong>Seasonal template</strong>Defines shared campaign content</li>
+        <li><strong>Practice opt-in</strong>Selects a campaign</li>
+        <li><strong>Asset generation</strong>Creates four assets for the practice</li>
+      </ul>
+    </figure>
+    <div><h4>Measured outcome</h4><p>More than 1,000 practices opted into at least one campaign.</p></div>
+  </div>
+</details>
+</article>
+<article class="card"><span class="metric">7,800+</span><h3>Referral rewards</h3><p>Implemented rewards earning and redemption with duplicate-credit checks. The program issued 7,800+ rewards, and users referred via share links placed 7,032 orders.</p><ul class="tags"><li><span>RepeatCash</span></li><li><span>Duplicate-credit checks</span></li></ul>
+<details class="case-study">
+  <summary>Read the case study<span class="sr-only"> for Referral rewards</span></summary>
+  <div class="case-body">
+    <div><h4>The problem</h4><p>Practices needed a way to reward patient referrals through the existing commerce and rewards platform.</p></div>
+    <div><h4>My contribution</h4><p>I implemented reward earning and redemption, including the ability to bank referral rewards as RepeatCash.</p></div>
+    <div><h4>Engineering decision</h4><p>I added duplicate-submission checks to both cash-in and redemption to prevent repeat credits.</p></div>
+    <figure class="case-flow">
+      <figcaption>Reward lifecycle</figcaption>
+      <ul>
+        <li><strong>Referral</strong>A patient shares a referral link</li>
+        <li><strong>Earn</strong>A qualifying action triggers a reward</li>
+        <li><strong>Redeem</strong>A patient uses or banks the reward</li>
+      </ul>
+    </figure>
+    <div><h4>Measured outcome</h4><p>The program issued 7,800+ rewards. Accounts referred through share links placed 7,032 orders totaling US$2.15M.</p></div>
+  </div>
+</details>
+</article>
 </div>
 </section>
 <section id="projects" class="wrap">
