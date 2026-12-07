@@ -26,7 +26,7 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:14px;paddi
 .eyebrow,.tags span,.metric,.period{font-family:ui-monospace,Consolas,monospace}
 .eyebrow{color:var(--mint);font-size:.875rem;letter-spacing:.1em;text-transform:uppercase}
 h1,h2,h3,p{margin:0}
-h1{font-size:clamp(3rem,7.4vw,6.7rem);line-height:.94;letter-spacing:-.045em;margin:20px 0 24px}
+h1{font-size:clamp(3rem,7.4vw,6.7rem);line-height:.94;letter-spacing:-.085em;margin:20px 0 24px}
 h1 span{display:block;color:var(--violet)}
 .lead{color:var(--muted);max-width:54ch;font-size:1.1rem}
 .ai-tools{margin-top:20px}.ai-tools .tags{margin-top:7px}.actions{margin-top:26px}
@@ -80,6 +80,13 @@ footer p{color:var(--muted)}
 .case-flow ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;list-style:none;padding:0;margin:0}
 .case-flow li{border:1px solid var(--line);border-top:2px solid var(--violet);border-radius:9px;padding:12px;background:var(--bg);overflow-wrap:anywhere}
 .case-flow strong{display:block;color:var(--violet)}
+.checkout-shot{margin:0}
+.checkout-shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+.checkout-shot figcaption{margin-top:8px;color:var(--muted);font-size:.9rem}
+.advisor-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px;align-items:start}
+.advisor-shot{width:100%;max-width:320px;justify-self:center}
+.advisor-shot img{border:0;border-radius:0;max-height:460px;object-fit:contain}
+.advisor-gallery > img{width:100%;max-height:460px;object-fit:contain;border:0;border-radius:0}
 </style>
 </head>
 <body>
@@ -111,6 +118,10 @@ footer p{color:var(--muted)}
 <details class="case-study">
   <summary>Read the case study<span class="sr-only"> for Gift card checkout</span></summary>
   <div class="case-body">
+    <figure class="checkout-shot">
+      <img src="gc-checkout.webp" width="1597" height="985" loading="lazy" alt="Gift card checkout with a $10 preview, recipient selection, design options, and an Add to Cart button.">
+      <figcaption>Public gift card checkout.</figcaption>
+    </figure>
     <div><h4>The problem</h4><p>Practices needed to sell stored-value gift cards online and let buyers transfer them to recipients.</p></div>
     <div><h4>My contribution</h4><p>I built public checkout and gift-card purchase and transfer workflows in C# and .NET.</p></div>
     <div><h4>Engineering decision</h4><p>I moved RepeatCash eligibility checks into the backend so the commerce rules were enforced consistently across checkout paths. I added behavior-driven tests for the rule.</p></div>
@@ -145,10 +156,28 @@ footer p{color:var(--muted)}
   </div>
 </details>
 </article>
-<article class="card"><span class="metric">$2.66M</span><h3>Adonis AI catalog advisor</h3><p>Took the advisor from proof of concept to production with streaming responses and purchase tracking. The platform attributed US$2.66M in sales across 5,000+ orders to its recommendations.</p><ul class="tags"><li><span>Streaming</span></li><li><span>Purchase tracking</span></li></ul>
+<article class="card"><span class="metric">$2.66M</span><h3>Adonis &amp; Aria AI catalog advisor</h3><p>Took the advisor from proof of concept to production with streaming responses and purchase tracking. RepeatMD attributed US$2.66M in sales across 5,000+ orders to Adonis recommendations.</p><ul class="tags"><li><span>Streaming</span></li><li><span>Purchase tracking</span></li></ul>
 <details class="case-study">
-  <summary>Read the case study<span class="sr-only"> for Adonis AI catalog advisor</span></summary>
+  <summary>Read the case study<span class="sr-only"> for Adonis &amp; Aria AI catalog advisor</span></summary>
   <div class="case-body">
+    <div class="advisor-gallery">
+      <figure class="checkout-shot advisor-shot">
+        <img src="Adonis-Aria.webp" loading="lazy" alt="Mobile screen for choosing Adonis or Aria as an AI treatment advisor.">
+        <figcaption>Adonis and Aria are two personas of the same AI catalog advisor.</figcaption>
+      </figure>
+      <figure class="checkout-shot advisor-shot">
+        <img src="Aria-1.webp" width="397" height="698" loading="lazy" alt="A patient asks Aria for treatment guidance before a wedding.">
+        <figcaption>A patient asks the advisor for treatment guidance.</figcaption>
+      </figure>
+      <figure class="checkout-shot advisor-shot">
+        <img src="Aria-2.webp" width="403" height="698" loading="lazy" alt="Aria recommends a Signature Facial from the practice catalog.">
+        <figcaption>The advisor recommends a treatment from the practice catalog.</figcaption>
+      </figure>
+    </div>
+    <figure class="checkout-shot" style="max-width: 600px; margin-inline: auto;">
+      <img src="Aria-dashboard.webp" width="739" height="551" loading="lazy" alt="Adonis and Aria dashboard with conversation, recommendation, and sales metrics.">
+      <figcaption>Practice dashboard for Adonis &amp; Aria, showing conversations, treatment recommendations, and sales.</figcaption>
+    </figure>
     <div><h4>The problem</h4><p>Patients browsing a practice's catalog needed help finding relevant treatments and packages.</p></div>
     <div><h4>My contribution</h4><p>I built the advisor from proof of concept through production, including catalog-aware recommendations, response streaming, and purchase tracking.</p></div>
     <div><h4>Engineering decision</h4><p>I switched to server-sent events so patients could read the response as it arrived. I also instrumented the path from recommendation to purchase.</p></div>
@@ -187,6 +216,10 @@ footer p{color:var(--muted)}
 <details class="case-study">
   <summary>Read the case study<span class="sr-only"> for Seasonal promotions</span></summary>
   <div class="case-body">
+    <figure class="checkout-shot">
+      <img src="dfy-promos.webp" width="1280" height="720" loading="lazy" alt="Done-for-you promotion calendar with upcoming seasonal campaigns and Opt In Now buttons.">
+      <figcaption>Seasonal promotion calendar where practices could browse and opt into upcoming campaigns.</figcaption>
+    </figure>
     <div><h4>The problem</h4><p>Practices had to assemble multiple marketing assets for each seasonal campaign.</p></div>
     <div><h4>My contribution</h4><p>I built templates that generated a sitewide promotion, shop category, SMS campaign, and special offer from a practice opt-in.</p></div>
     <div><h4>Engineering decision</h4><p>I implemented template updates that could propagate shared image and description changes to special offers already generated for practices.</p></div>
@@ -206,6 +239,15 @@ footer p{color:var(--muted)}
 <details class="case-study">
   <summary>Read the case study<span class="sr-only"> for Referral rewards</span></summary>
   <div class="case-body">
+    <figure class="checkout-shot">
+      <div class="advisor-gallery">
+        <img src="Referral-Rewards-1.webp" loading="lazy" alt="Mobile screen from the patient rewards experience.">
+        <img src="Referral-Rewards-2.webp" loading="lazy" alt="Mobile screen from the patient rewards experience.">
+        <img src="Referral-Rewards-3.webp" loading="lazy" alt="Mobile screen from the patient rewards experience.">
+        <img src="Referral-Rewards-4.webp" loading="lazy" alt="Mobile screen from the patient rewards experience.">
+      </div>
+      <figcaption>Patient reward screens showing the referral offer, the first reward, and confirmation of a successful referral.</figcaption>
+    </figure>
     <div><h4>The problem</h4><p>Practices needed a way to reward patient referrals through the existing commerce and rewards platform.</p></div>
     <div><h4>My contribution</h4><p>I implemented reward earning and redemption, including the ability to bank referral rewards as RepeatCash.</p></div>
     <div><h4>Engineering decision</h4><p>I added duplicate-submission checks to both cash-in and redemption to prevent repeat credits.</p></div>
