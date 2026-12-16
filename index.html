@@ -87,13 +87,18 @@ footer p{color:var(--muted)}
 .advisor-shot{width:100%;max-width:320px;justify-self:center}
 .advisor-shot img{border:0;border-radius:0;max-height:460px;object-fit:contain}
 .advisor-gallery > img{width:100%;max-height:460px;object-fit:contain;border:0;border-radius:0}
+.recommendation{margin:0;display:flex;flex-direction:column;gap:16px}
+.recommendation blockquote{margin:0;padding-left:14px;border-left:2px solid var(--violet)}
+.recommendation figcaption{margin-top:auto;color:var(--muted);font-size:.9rem}
+.recommendation figcaption strong{color:var(--ink)}
+.recommendations-link{margin-top:16px}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header id="top"><nav class="wrap" aria-label="Main navigation">
 <a href="#top" class="brand">Alfonso<span>.</span></a>
-<div class="navlinks"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
+<div class="navlinks"><a href="#work">Work</a><a href="#recommendations">Recommendations</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
 </nav></header>
 <main id="main">
 <div class="hero"><div class="hero-grid wrap">
@@ -264,6 +269,24 @@ footer p{color:var(--muted)}
 </details>
 </article>
 </div>
+</section>
+<section id="recommendations" class="wrap">
+  <h2>What My Colleagues Say</h2>
+  <div class="grid">
+    <figure class="card recommendation">
+      <blockquote><p>He was always a dependable teammate to call upon for architectural guidance, thorough code reviews, and navigating escalated production incidents.</p></blockquote>
+      <figcaption><strong>Taizoon Miyajiwala</strong><br>Staff Software Engineer, RepeatMD</figcaption>
+    </figure>
+    <figure class="card recommendation">
+      <blockquote><p>He quickly moved into the lead developer position leading a team of 4 developers and 2 quality engineers.</p></blockquote>
+      <figcaption><strong>Angela Weber</strong><br>Sr. Enterprise Project Manager, BECU</figcaption>
+    </figure>
+    <figure class="card recommendation">
+      <blockquote><p>He also has a knack for translating business needs into smooth software solutions.</p></blockquote>
+      <figcaption><strong>Darién García Nieves</strong><br>Former direct report</figcaption>
+    </figure>
+  </div>
+  <p class="recommendations-link"><a href="https://www.linkedin.com/in/penunuri78/details/recommendations/">View recommendations on LinkedIn</a></p>
 </section>
 <section id="projects" class="wrap">
 <h2>Portfolio projects</h2>
